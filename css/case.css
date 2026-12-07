@@ -42,6 +42,20 @@ body.page main {
   max-width: 18ch;
 }
 
+/* Brand title (7 Dec 2026): the brand and the words after it, side by side from tablet width up.
+   The brand is always exactly two text lines tall; both stop growing at 44 px text. */
+.case__title--brand {
+  --t: clamp(1.75rem, 3.2vw, 2.75rem);
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-3) var(--space-6);
+  max-width: none;
+  font-size: var(--t);
+}
+.case__title--brand .case__brand { display: block; height: calc(2 * 1.05 * var(--t)); width: auto; max-width: 100%; color: var(--colour-ink); flex: 0 0 auto; }
+.case__title-after { display: block; }
+@media (max-width: 47.99rem) { .case__title--brand { --t: clamp(1.5rem, 7vw, 2.5rem); } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
 .case__lead {
   margin: var(--space-3) 0 0;
   max-width: 40rem;

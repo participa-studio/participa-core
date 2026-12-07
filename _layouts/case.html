@@ -16,7 +16,14 @@ layout: default
   Anything written below the fields appears after the three blocks.
 {%- endcomment -%}
 <article class="case">
+  {%- comment -%} Brand title (7 Dec 2026): a case may set brand (an SVG file in the site's _includes/brands/),
+      brand_label (what screen readers read for it) and title_after (the words beside it, with <br> where the line breaks).
+      The tab title still comes from title. {%- endcomment -%}
+  {%- if page.brand %}
+  <h1 class="case__title case__title--brand"><span class="visually-hidden">{{ page.brand_label }} — </span>{% include brands/{{ page.brand }} %}<span class="case__title-after">{{ page.title_after }}</span></h1>
+  {%- else %}
   <h1 class="case__title">{{ page.title }}</h1>
+  {%- endif %}
   {%- if page.lead %}
   <p class="case__lead page__opening">{{ page.lead }}</p>
   {%- endif %}
